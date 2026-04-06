@@ -1,0 +1,30 @@
+# Unreal Engine
+
+# Build artifacts
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+*.sln
+*.suo
+*.xcworkspace
+*.xcodeproj
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Compiled assets
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.ipch
+*.pdb
+*.pch
