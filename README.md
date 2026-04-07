@@ -27,17 +27,3 @@ Modular health component reusable on any actor.
 - **BP_Weapon_HitscanBase** — spawns projectiles with configurable damage
 - **BP_Projectile** — visible projectile with hit detection
 
-## Project Structure
-```
-Content/ArenaSurvival/
-  Blueprints/
-    Core/           — GameMode, PlayerController
-    Player/         — Player character, camera
-    Components/     — BPC_Health
-    Enemies/        — BP_EnemyBase, AI Controller
-    Weapons/        — Weapon base, Projectile
-    WaveSystem/     — Wave manager, spawn points, structs, enums
-  DataAssets/
-    Waves/          — Wave configurations
-  Maps/             — Arena level
-```
