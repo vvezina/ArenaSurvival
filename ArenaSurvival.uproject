@@ -25,6 +25,10 @@
 		{
 			"Name": "BlueprintMCP",
 			"Enabled": true
+		},
+		{
+			"Name": "SVGImporter",
+			"Enabled": true
 		}
 	]
 }
