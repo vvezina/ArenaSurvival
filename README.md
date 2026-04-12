@@ -1,29 +1,39 @@
-# Arena Survival
+# Modular Wave System
 
-Wave-based arena survival game built in Unreal Engine 5.7. Data-driven wave system where tools create data and gameplay systems consume it.
+A data-driven wave spawning system built in Unreal Engine 5.7, with a custom editor tool for designing wave configurations visually.
 
-**Status:** Work in Progress
+![Wave Editor](Screenshots/WaveEditor_Gif.gif)
 
-## Systems
+## What This Is
+
+I built this to show how a well-made tool can speed up designer workflows. Instead of digging through Data Asset properties to set up enemy waves, designers get a dedicated UI where they can create waves, add enemy groups, tweak timing, and test immediately — all without touching gameplay code.
+
+## How It Works
+
+Everything revolves around a **Wave Config Data Asset** (`DA_WaveConfig`). The editor tool exposes it through a clean interface where you can:
+
+- Add, remove, and reorder waves
+- Configure enemy entries per wave (class, count, delay, spawn tag)
+- Set loop behavior and scaling
+- Autosaves as you work
+
+Spawn locations are handled through **Spawn Tags** — you place `BP_SpawnPoint` actors in your level, give them a tag, and enemy entries reference those tags to control where they appear. This keeps the data decoupled from any specific level layout.
+
+A test arena is included with a `BP_WaveManager` already placed — just assign a Wave Config and hit Play.
+
+## Systems Breakdown
 
 ### Wave Manager
-Data-driven wave spawning system. Reads wave configurations from Data Assets and spawns enemies accordingly.
+The runtime side. `BP_WaveManager` reads a `DA_WaveConfig` and handles the full wave lifecycle — spawning enemy groups, tracking kills, advancing waves, and optionally looping with a scale multiplier.
 
-- **BP_WaveManager** — orchestrates wave progression, enemy spawning, and wave completion
-- **DA_WaveConfig** — Data Asset defining wave list, enemy groups, spawn delays, and loop settings
-- **BP_SpawnPoint** — level-placed actors with SpawnTag for controlling spawn locations
-- **S_EnemySpawnEntry / S_WaveDefinition** — structs defining enemy groups and wave compositions
+### Wave Editor Tool
+An Editor Utility Widget (`EUW_WaveEditor`) for authoring wave data visually. Supports adding, editing, and removing waves and enemy entries, with live autosave to the underlying data asset.
 
-### Health System
-Modular health component reusable on any actor.
+### Enemies & Health
+- `BP_EnemyBase` — base enemy character with modular health (`BPC_Health`), AI chase behavior, and death logic
+- `BP_AIC_Enemy` — simple AI controller that chases the player
+- `BPC_Health` — reusable health component with damage handling and death events
 
-- **BPC_Health** — ActorComponent handling damage, death events, and health tracking
-
-### Enemy System
-- **BP_EnemyBase** — base enemy character with health, AI chase behavior, and death logic
-- **BP_AIC_Enemy** — AI Controller that chases the player
-
-### Weapon System
-- **BP_Weapon_HitscanBase** — spawns projectiles with configurable damage
-- **BP_Projectile** — visible projectile with hit detection
-
+### Weapons
+- `BP_Weapon_HitscanBase` — fires projectiles with configurable damage
+- `BP_Projectile` — visible projectile with hit detection
