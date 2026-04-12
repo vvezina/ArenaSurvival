@@ -4,7 +4,7 @@ A data-driven wave spawning system built in Unreal Engine 5.7, with a custom edi
 
 ![Wave Editor](Screenshots/WaveEditor_Gif.gif)
 
-https://github.com/vvezina/ModularWaveSystem/raw/main/Screenshots/WaveEditor_Demo.mp4
+https://github.com/user-attachments/assets/2d13c2b6-1aae-42be-b96d-f2fbc8f64522
 
 ## What This Is
 
