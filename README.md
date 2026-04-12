@@ -4,6 +4,8 @@ A data-driven wave spawning system built in Unreal Engine 5.7, with a custom edi
 
 ![Wave Editor](Screenshots/WaveEditor_Gif.gif)
 
+https://github.com/vvezina/ModularWaveSystem/raw/main/Screenshots/WaveEditor_Demo.mp4
+
 ## What This Is
 
 I built this to show how a well-made tool can speed up designer workflows. Instead of digging through Data Asset properties to set up enemy waves, designers get a dedicated UI where they can create waves, add enemy groups, tweak timing, and test immediately — all without touching gameplay code.
